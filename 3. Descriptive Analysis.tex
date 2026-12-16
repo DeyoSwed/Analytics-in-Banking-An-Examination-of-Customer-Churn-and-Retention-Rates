@@ -4,9 +4,9 @@
 \textit{What is the proportion of the customers that are still using the 
 banking services compared to those that have left in the period 
 covered in the dataset? Is there a significant difference in the 
-the proportion that the bank authority should be worried about?}
+proportion that the bank authority should be worried about?}
 \subsubsection{Analysis}
-During initial data exploration, disparities were identified among the branches, prompting a more detailed examination of the data set segmented by location (France, Germany, and Spain). We grouped the data by the 'Location' attribute, and due to the boolean nature of the 'Exited' attribute, we categorized the customers into two groups: 'Remained' (False) and 'Exited' (True). We then counted the total number of customers and calculated the mean for each group, as summarized in Table \ref{tab:exit_counts}.
+During initial data exploration, disparities were identified among the branches, prompting a more detailed examination of the data set segmented by location (France, Germany, and Spain). We grouped the data by the `Location' attribute, and due to the boolean nature of the `Exited' attribute, we categorized the customers into two groups: `Remained' (False) and `Exited' (True). We then counted the total number of customers and calculated the mean for each group, as summarized in Table \ref{tab:exit_counts}.
 \begin{table}[H]
 \centering
 \caption{Number of customers who exited and remained for each country}
@@ -18,11 +18,11 @@ Location & Remained & Exited & Total & Exited \% \\
 France   &     4197 &    808 &  5005 &    16.14 \\
 Germany  &     1692 &    812 &  2504 &    32.43 \\
 Spain    &     2060 &    411 &  2471 &    16.63 \\
-Average  &     2649 &    677 &  3326 &    20.35 \\
+Total    &     7949 &   2031 &  9980 &    20.35 \\
 \bottomrule
 \end{tabular}
 \end{table}
-As evident from Table \ref{tab:exit_counts}, on average, 20.35\% of customers exited the bank during the period covered by the dataset. The French and Spanish branches experienced an exit rate of roughly 16\%, while the German branch had a considerably higher rate of 32.43\%. This trend of customer churn, particularly in the German branch, is more strikingly illustrated in Figure \ref{fig:Percentage of Customers Exited by Location}.
+As evident from Table \ref{tab:exit_counts}, overall, 20.35\% of customers exited the bank during the period covered by the dataset. The French and Spanish branches experienced an exit rate of roughly 16\%, while the German branch had a considerably higher rate of 32.43\%. This trend of customer churn, particularly in the German branch, is more strikingly illustrated in Figure \ref{fig:Percentage of Customers Exited by Location}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.45\textwidth]{images/Percentage of Customers Exited by Location.png}
@@ -30,7 +30,7 @@ As evident from Table \ref{tab:exit_counts}, on average, 20.35\% of customers ex
 \label{fig:Percentage of Customers Exited by Location}
 \end{figure}
 The presented analysis underlines the potential benefits of evaluating customer retention strategies. Furthermore, it points to the need for targeted interventions, especially in locations with high customer churn rates. 
-\subsubsection{In conclusion}, our findings suggest that the German branch, in particular, might benefit from further investigation and a revised customer retention approach. While the overall average customer exit rate of 20.35\% may appear high, it is important to benchmark this against sector averages. Further investigation into industry standards would provide a more nuanced understanding of these findings.
+\paragraph{In conclusion.} Our findings suggest that the German branch, in particular, might benefit from further investigation and a revised customer retention approach. While the overall average customer exit rate of 20.35\% may appear high, it is important to benchmark this against sector averages. Further investigation into industry standards would provide a more nuanced understanding of these findings.
 % conduct a hypothesis test 
 
 
@@ -42,25 +42,25 @@ The presented analysis underlines the potential benefits of evaluating customer 
 received by the bank authorities and the number of exited 
 customers?}
 \subsubsection{Analysis}
-Grouping the data by the attribute 'Complain' and 'Exited' into each of their respective boolean categories: True (complaint lodged) and False (no complaint lodged). Given that both attributes are boolean and therefore non-continuous, neither Pearson nor Spearman correlation coefficient may seem ideal initially. This is because the former measures linear relationships between continuous variables, while the latter determines any monotonic relationship that don't necessarily move in the same direction.
+Grouping the data by the attribute `Complain' and `Exited' into each of their respective boolean categories: True (complaint lodged) and False (no complaint lodged). Given that both attributes are boolean and therefore non-continuous, neither Pearson nor Spearman correlation coefficient may seem ideal initially. This is because the former measures linear relationships between continuous variables, while the latter measures monotonic relationships, which need not be linear.
 
-However, initial observations showed that the Boolean values for 'Complain' and 'Exited' mirrored each other closely. Therefore, using either correlation coefficient could still provide insights into the relationship between the two variables. For simplicity, the Pearson correlation coefficient was employed as per the following formula:
+However, initial observations showed that the Boolean values for `Complain' and `Exited' mirrored each other closely. Therefore, using either correlation coefficient could still provide insights into the relationship between the two variables. For simplicity, the Pearson correlation coefficient was employed as per the following formula:
 \begin{equation*}
   r =
   \frac{ \sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y}) }{%
         \sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2}\sqrt{\sum_{i=1}^{n}(y_i-\bar{y})^2}}
 \end{equation*}
 
-The analysis was focused on the "Exited" and 'Complain" attributes, as shown in Figure\ref{fig: Correlation complain exited}. The correlation matrix reveals a correlation of 0.996, indicating an almost perfect relationship between these two variables. This analysis suggests that customers who lodged a complaint were highly likely to have exited the bank later.
+The analysis was focused on the ``Exited'' and ``Complain'' attributes, as shown in Figure~\ref{fig: Correlation complain exited}. The correlation matrix reveals a correlation of 0.996, indicating an almost perfect relationship between these two variables. This analysis suggests that customers who lodged a complaint were highly likely to have exited the bank later.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.45\textwidth]{images/correlation_matrix_complain.png}
-\caption{Correlation Matix Complained vs. Exited}
+\caption{Correlation Matrix Complained vs. Exited}
 \label{fig: Correlation complain exited}
 \end{figure}
 
-A further inspection into Table \ref{tab:complain} reveals that out of the 2037 customers who lodged a complaint, only ten remained with the bank. This corresponds to a retention rate of 0.49\% post-complaint or 79.69\% overall, pointing to a significant opportunity for improvement in the bank's complaint-handling process.
+A further inspection into Table \ref{tab:complain} reveals that out of the 2037 customers who lodged a complaint, only ten remained with the bank. This corresponds to a retention rate of 0.49\% post-complaint, compared with 79.65\% overall, pointing to a significant opportunity for improvement in the bank's complaint-handling process.
 \begin{table}[H]
 \centering
 \caption{Number of customers who have exited and have complained vs. complained and not exited}
@@ -78,7 +78,7 @@ A further inspection into Table \ref{tab:complain} reveals that out of the 2037 
 \end{table}
 
 As highlighted earlier, 20.4\% of the total customer base lodged a complaint. While it is unclear whether a retention rate of 0.49\% post-complaint aligns with industry standards, this area merits further investigation.
-\subsubsection{In conclusion}, the data suggests that the bank did not anticipate a correlation of this magnitude between complaint lodging and customer exit, indicating the need for measures to handle better and resolve customer complaints, thereby improving customer retention rates.
+\paragraph{In conclusion.} The data suggests that the bank did not anticipate a correlation of this magnitude between complaint lodging and customer exit, indicating the need for measures to handle better and resolve customer complaints, thereby improving customer retention rates.
 
 \subsection{Profiling complaint-prone customers}
 \subsubsection{Question 3:}
@@ -86,12 +86,12 @@ As highlighted earlier, 20.4\% of the total customer base lodged a complaint. Wh
 age groups, and tenure, etc.) of the customers that are more 
 likely to complain?} 
 \subsubsection{Analysis}
-Our analysis aims to delineate the defining characteristics of customers prone to lodging complaints. Given most data's categorical or boolean nature, we converted the dataset into a numerical format to effectively utilize the mean for our examination. Data was bifurcated into 'exited' and 'not exited' categories. By comparing the percentage difference between these categories, we identified attributes with a deviation larger than 5\% as significant contributors to the profile, as depicted in table \ref{tab:exited_mean}.
+Our analysis aims to delineate the defining characteristics of customers prone to lodging complaints. Given most data's categorical or boolean nature, we converted the dataset into a numerical format to effectively utilize the mean for our examination. Data was split into `complained' and `not complained' categories. By comparing the percentage difference between these categories, we identified attributes with a deviation larger than 5\% as significant contributors to the profile, as depicted in table \ref{tab:exited_mean}.
 
 % average on certain attributes
 \begin{table}[H]
 \centering
-\caption{Mean of each feature for exited(True) and not exited(False) customers}
+\caption{Mean of each feature for customers who complained (True) and did not complain (False)}
 \label{tab:exited_mean}
 \begin{tabular}{lrrrr}
 \toprule
@@ -104,9 +104,9 @@ Percentage &   77.10 & 119.70 &   125.35 &           65.39 \\
 \end{tabular}
 \end{table}
 
-While most attributes exhibited minimal differences between customers who exited and those who stayed, significant discrepancies were observed in four chosen attributes shown in table \ref{tab:exited_mean}: "Gender", "Age", "Balance", and "IsActiveMember". In our numerical dataset, where 'Male' and 'Female' were encoded, the likelihood of a complainer being female was 56\%. The average age was higher (around 45), and they had notably larger account balances (approximately 91000, which was 125\% greater). Also, there was a 64\% probability that the complainer was not an active member.
+While most attributes exhibited minimal differences, significant discrepancies between customers who complained and those who did not were observed in four chosen attributes shown in table \ref{tab:exited_mean}: ``Gender'', ``Age'', ``Balance'', and ``IsActiveMember''. In our numerical dataset, where `Male' and `Female' were encoded, the likelihood of a complainer being female was 56\%. The average age was higher (around 45), and they had notably larger account balances (approximately 91,000, which was 25\% greater). Also, there was a 64\% probability that the complainer was not an active member.
 
-The data was further segmented by branches for deeper regional insights. As shown in table \ref{tab:location_count}, the German branch had almost double the account balance for complaining customers compared to other branches while spontaneously ascertaining that Germans are double as likely to complain. Indicating unique customer expectations in the German market that might need attention. 
+The data was further segmented by branches for deeper regional insights. As shown in table \ref{tab:location_count}, the German branch had almost double the account balance for complaining customers compared to other branches, and German customers were about twice as likely to complain (33\% vs 16--17\%), indicating unique customer expectations in the German market that might need attention. 
 
 \begin{table}[H]
 \centering
@@ -123,14 +123,14 @@ Location &  Complain &   Balance \\
 \end{tabular}
 \end{table}
 
-\subsubsection{In conclusion}, while complaint-prone customers generally resemble the average customer, specific traits like larger account balances and regional trends set them apart. Addressing these specific needs could enhance complaint management and customer retention. Additionally, it's recommended to analyze further using simple binning or, preferably, determining the min-max of each attribute within the first Inter Quartile Range for a more nuanced customer profile.
+\paragraph{In conclusion.} While complaint-prone customers generally resemble the average customer, specific traits like larger account balances and regional trends set them apart. Addressing these specific needs could enhance complaint management and customer retention. Additionally, it's recommended to analyze further using simple binning or, preferably, determining the min-max of each attribute within the first Inter Quartile Range for a more nuanced customer profile.
 
 
 \subsection{Credit scores relationship with complaints}
 \subsubsection{Question 4:}
 \textit{Is there a significant difference between the credit scores of all the customers that have complained and those who have not in the period covered by the dataset?}
 \subsubsection{Analysis}
-Our dataset indicates a normal distribution of credit scores, with 2.3\% of scores at the maximum limit of 850. An in-depth analysis of the remaining scores shows minimal deviation from the overall distribution. Hence, it seems that a large number of scores at 850 is not due to outliers but rather represents customers who have achieved the maximum credit score during the dataset's time frame. In this context, further examination of credit scores focuses on discerning any significant differences between scores. The exploration of related data shows the normal distribution of credits score, showing little necessity for other methods in calculating averages than the standard mean; the distribution is further illustrated in Figure \ref{fig:credit_score_distribution}.  
+Our dataset indicates a normal distribution of credit scores, with 2.3\% of scores at the maximum limit of 850. An in-depth analysis of the remaining scores shows minimal deviation from the overall distribution. Hence, it seems that a large number of scores at 850 is not due to outliers but rather represents customers who have achieved the maximum credit score during the dataset's time frame. In this context, further examination of credit scores focuses on discerning any significant differences between scores. The exploration of related data shows the normal distribution of credit scores, showing little necessity for other methods in calculating averages than the standard mean; the distribution is further illustrated in Figure \ref{fig:credit_score_distribution}.  
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.45\textwidth]{images/credit_score_distribution.png}
@@ -152,14 +152,15 @@ True     &       645.66 \\
 \bottomrule
 \end{tabular}
 \end{table}
-Even though the mean scores in table \ref{tab: credit complain} differ by a mere 0.04\%, we will conduct a t-test for independent samples to investigate whether this difference is statistically significant. The null hypothesis (H0) states no difference in the credit scores of the two customer groups, while the alternative hypothesis (H1) proposes a difference. The t-test involves computing a t-statistic using the following formula:
+Even though the mean scores in table \ref{tab: credit complain} differ by a mere 0.94\%, we will conduct a t-test for independent samples to investigate whether this difference is statistically significant. The null hypothesis (H0) states no difference in the credit scores of the two customer groups, while the alternative hypothesis (H1) proposes a difference. The t-test involves computing a t-statistic using the following formula:
 \[
-t = \frac{\bar{X_1} - \bar{X_2}}{\sqrt{\frac{{s_1}^2}{n_1} + \frac{{s_2}^2}{n_2}}}
+t = \frac{\bar{X_1} - \bar{X_2}}{s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}, \qquad
+s_p^2 = \frac{(n_1-1){s_1}^2 + (n_2-1){s_2}^2}{n_1+n_2-2}
 \]
 \begin{itemize}
     \item \(t\) is the t-statistic.
     \item \(\bar{X_1}\) and \(\bar{X_2}\) are the means of the two samples.
-    \item \({s_1}^2\) and \({s_2}^2\) are the variances of the two samples
+    \item \({s_1}^2\) and \({s_2}^2\) are the variances of the two samples, and \(s_p\) is the pooled standard deviation.
     \item \(n_1\) and \(n_2\) are the sizes of the two samples.
 \end{itemize}
 
@@ -175,20 +176,20 @@ Applying these calculations, we get the following:
     \item P-value: 0.0104
 \end{itemize}
 
-As shown in Figure \ref{fig: t-distribution}, our calculated t-statistic exceeds the critical value, leading us to reject the null hypothesis. This suggests a statistically significant difference in the credit scores of the customers who have complained and those who haven't, at a significance level of 0.05.
+As shown in Figure \ref{fig: t-distribution}, the absolute value of our t-statistic (2.561) exceeds the critical value of about 1.96, leading us to reject the null hypothesis. This suggests a statistically significant difference in the credit scores of the customers who have complained and those who haven't, at a significance level of 0.05.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.45\textwidth]{images/t_distribution.png}
 \caption{T-Distribution}
 \label{fig: t-distribution}
 \end{figure}
-\subsubsection{In conclusion}, our analysis indicates a likely difference in credit scores between the two customer groups within the given period. Further investigation could provide insights into the factors contributing to this difference and its implications for customer complaints.
+\paragraph{In conclusion.} Our analysis indicates a likely difference in credit scores between the two customer groups within the given period. Further investigation could provide insights into the factors contributing to this difference and its implications for customer complaints.
 
 \subsection{Customer satisfaction}
 \subsubsection{Question 5:}
 \textit{Do the satisfaction scores on complaint resolution provide an indication of the customers' likelihood of exiting the bank?}
 \subsubsection{Analysis}
-The dataset provides evidence suggesting a correlation between customer attrition(churn rate) and lower satisfaction scores. However, caution should be exercised in interpreting these findings due to the small sample size of customers who lodged a complaint but chose to remain with the bank. Out of 2037 customers who registered complaints, only ten (0.495\%) continued their relationship with the bank; this was previously analyzed in \hyperref[sec:Question 2]{Question 2} and table \ref{tab:complain}. Table \ref{tab:complained_mean} presents an overview of the satisfaction scores relative to the customers who have complained. It shows that the average satisfaction score of customers who complained but decided to stay is, on average, 110\% higher than the customer that has left. However, it is noteworthy that the number of customers who chose to leave was 20270\% higher than those who chose to stay, table \ref{tab:complained_mean}.
+The dataset provides evidence suggesting a correlation between customer attrition (churn rate) and lower satisfaction scores. However, caution should be exercised in interpreting these findings due to the small sample size of customers who lodged a complaint but chose to remain with the bank. Out of 2037 customers who registered complaints, only ten (0.49\%) continued their relationship with the bank; this was previously analyzed in \hyperref[sec:Question 2]{Question 2} and table \ref{tab:complain}. Table \ref{tab:complained_mean} presents an overview of the satisfaction scores relative to the customers who have complained. It shows that the average satisfaction score of customers who complained but decided to stay was 10\% higher than that of customers who left (3.30 vs 3.00). However, the customers who chose to leave outnumbered those who stayed by about 203 to 1 (table \ref{tab:complained_mean}).
 
 \begin{table}[H]
 \centering
@@ -200,7 +201,7 @@ Exited &  Satisfaction Score &   Amount \\
 \midrule
 False  &                3.30 &    10.00 \\
 True   &                3.00 &  2027.00 \\
-Percentage  &           110\% & 20270\% \\
+Ratio  &                1.10 &   202.70 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -209,7 +210,7 @@ However, this satisfaction score may not accurately reflect the general sentimen
 
 Furthermore, due to the small population size (N=10), the statistical power of any inferences made based on this score is likely to be low. This means the chance of detecting a true difference (if one exists) is reduced, and the likelihood of obtaining false-negative results increases. Therefore, while the satisfaction score could be a relevant metric for assessing customer sentiment, the current dataset does not offer a robust basis for such an analysis.
 
-\subsubsection{In conclusion}, while the data suggest a potential link between low satisfaction scores and customer attrition, the limited sample size restricts the conclusiveness of this finding. Further research with a larger sample size of customers who have complained but remained with the bank would provide more robust insights into this relationship.
+\paragraph{In conclusion.} While the data suggest a potential link between low satisfaction scores and customer attrition, the limited sample size restricts the conclusiveness of this finding. Further research with a larger sample size of customers who have complained but remained with the bank would provide more robust insights into this relationship.
 
 \subsection{Analysis of Rewards System}
 \subsubsection{Question 6:}
@@ -224,7 +225,7 @@ Figure \ref{fig: median point card type} illustrates that there is no clear dist
 \caption{Median points earned by card type}
 \label{fig: median point card type}
 \end{figure}
-To further explore the distribution and density of each card type in relation to the points earned as illustrated in figure \ref{fig: distribution points}, the findings only coincide with the aforementioned conclusion. 
+To further explore the distribution and density of each card type in relation to the points earned as illustrated in figure \ref{fig: distribution points}, the findings support the aforementioned conclusion. 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.45\textwidth]{images/points_earned_distribution.png}
@@ -246,10 +247,10 @@ Table \ref{tab:anova_table} further supports this conclusion:
 Source of Variation &           SS &   df &       MS &    F \\
 \midrule
      Between Groups &     30251.32 &    3 & 10083.77 & 0.20 \\
-      Within Groups & 509023589.82 & 9976 & 51024.82 &  NaN \\
-              Total & 509053841.14 & 9979 &      NaN &  NaN \\
+      Within Groups & 509023589.82 & 9976 & 51024.82 &   -- \\
+              Total & 509053841.14 & 9979 &       -- &   -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsubsection{In conclusion}, table \ref{tab:anova_table} reveals that the sum of squares within groups (representing the variability within each card type) is vastly greater than the sum of squares between groups (representing the variability between different card types). This result further supports our conclusion: the type of card does not significantly affect the points a customer earns in the bank's reward system.
+\paragraph{In conclusion.} Table \ref{tab:anova_table} reveals that the sum of squares within groups (representing the variability within each card type) is vastly greater than the sum of squares between groups (representing the variability between different card types). This result further supports our conclusion: the type of card does not significantly affect the points a customer earns in the bank's reward system.
