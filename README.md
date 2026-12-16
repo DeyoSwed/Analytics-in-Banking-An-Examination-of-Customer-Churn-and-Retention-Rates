@@ -24,6 +24,7 @@ Originally submitted in 2023 as the final assessment for Statistical Analysis (U
 | [`UC2SAT102_KRISTOFER_DEYOUNG_V1.pdf`](UC2SAT102_KRISTOFER_DEYOUNG_V1.pdf) | The report (2023): research questions, statistical tests, findings |
 | [`Assessment_3_Final.ipynb`](Assessment_3_Final.ipynb) | The original analysis notebook (2023): descriptive statistics, t-tests, Pearson/Spearman/Kendall correlation, first models |
 | [`churn_model_revisited.ipynb`](churn_model_revisited.ipynb) | The revised model (2026): leakage removed, class imbalance handled, models compared by ROC-AUC and PR-AUC, lift table |
+| [`paper/`](paper/) | LaTeX source of the report (ACM format), edited in Overleaf; see [Editing the paper](#editing-the-paper) |
 | `Dataset/` | The customer sample used in both notebooks |
 | `figures/` | Charts from the revised notebook; the 2023 charts sit in the repo root |
 
@@ -54,6 +55,17 @@ jupyter notebook churn_model_revisited.ipynb
 ```
 
 Tested with Python 3.12, pandas 3.1 and scikit-learn 1.10.
+
+## Editing the paper
+
+The report's LaTeX source in `paper/` is edited in Overleaf. Overleaf syncs it to a separate private repo, which is included here with `git subtree`, so the files in `paper/` are ordinary files and need nothing special to read or clone.
+
+| To... | Do this |
+| --- | --- |
+| Bring Overleaf edits here | In Overleaf: Menu → GitHub → **Push changes**. Then run `./sync-paper.sh pull` |
+| Send edits made here to Overleaf | Commit them, run `./sync-paper.sh push`, then in Overleaf: Menu → GitHub → **Pull changes** |
+
+Sync before switching sides, so the same file isn't edited in both places at once. Never force-push to the paper repo: rewriting its history breaks Overleaf's sync.
 
 ## Limits
 
