@@ -2,7 +2,7 @@
 
 Why do bank customers leave, and can we tell in advance who will? This project analyses 9,980 retail-bank customers in France, Germany and Spain, then builds a model that ranks customers by churn risk so a retention team knows who to contact first.
 
-Originally submitted in 2023 as the final assessment for Statistical Analysis (UC2SAT102) in the BSc Applied Data Science at Noroff University College. The modelling was revised in December 2026; the original submission is kept unchanged.
+Originally submitted in 2023 as the final assessment for Statistical Analysis (UC2SAT102) in the BSc Applied Data Science at Noroff University College. The modelling was extended in December 2026; the original submission is kept unchanged.
 
 ![ROC curves](figures/roc_curves_revisited.png)
 
@@ -23,17 +23,18 @@ Originally submitted in 2023 as the final assessment for Statistical Analysis (U
 | --- | --- |
 | [`UC2SAT102_KRISTOFER_DEYOUNG_V1.pdf`](UC2SAT102_KRISTOFER_DEYOUNG_V1.pdf) | The report (2023): research questions, statistical tests, findings |
 | [`Assessment_3_Final.ipynb`](Assessment_3_Final.ipynb) | The original analysis notebook (2023): descriptive statistics, t-tests, Pearson/Spearman/Kendall correlation, first models |
-| [`churn_model_revisited.ipynb`](churn_model_revisited.ipynb) | The revised model (2026): leakage removed, class imbalance handled, models compared by ROC-AUC and PR-AUC, lift table |
+| [`churn_model_revisited.ipynb`](churn_model_revisited.ipynb) | The 2026 extension: predicts exits directly, compares models by ROC-AUC and PR-AUC, lift table |
 | [`paper/`](paper/) | LaTeX source of the report (ACM format), edited in Overleaf; see [Editing the paper](#editing-the-paper) |
 | `Dataset/` | The customer sample used in both notebooks |
 | `figures/` | Charts from the revised notebook; the 2023 charts sit in the repo root |
 
-## What the revision changed
+## What the revision adds
 
-The 2023 logistic regression scored 67.6% accuracy. With a 20% exit rate, simply predicting "stays" for everyone scores 79.7%, so that model was worse than no model. The revision:
+The 2023 model predicted **complaints**: a logistic regression on an undersampled, balanced sample (2,037 complainers and 2,037 non-complainers) reached 68% accuracy against a 50% chance baseline, with `Exited` kept out of the features. Since complaints and exits coincide almost perfectly (r = 0.996), the 2026 notebook asks the follow-on question directly: which customers are most likely to **leave**?
 
-- **Removes target leakage.** `Complain` mirrors `Exited` almost perfectly, so it is excluded from the features.
-- **Handles class imbalance** with class weights, and judges models by ROC-AUC, PR-AUC and recall on churners instead of accuracy.
+- **Predicts exits on the full data**, where about 20% of customers leave, so results reflect the real customer mix.
+- **Excludes `Complain`**, which mirrors the outcome and would make any model look near-perfect.
+- **Judges models by ROC-AUC, PR-AUC and recall on churners**, since on imbalanced data predicting "stays" for everyone already scores about 80% accuracy.
 - **Compares models properly:** a naive baseline, logistic regression, random forest and gradient boosting, each with 5-fold stratified cross-validation and one held-out test set.
 - **Frames the result for the business:** how many churners a retention team reaches by contacting the top 10%, 20% or 30% of customers by risk.
 
