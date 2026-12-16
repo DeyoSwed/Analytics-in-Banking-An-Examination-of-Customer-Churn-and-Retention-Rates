@@ -1,0 +1,91 @@
+\section{Predictive Analysis}
+% Develop a model to predict whether a customer will complain or not given the historical customer records in the Main Sample file. Evaluate the developed model using appropriate metrics and report its performances accordingly. Remember also to discuss the implications of the performance (error or accuracy) of the model with respect to the banking business.  
+\subsection{Introduction}
+\subsubsection{Objective}
+\textit{Develop a model to predict whether a customer will complain or not given the historical customer records.}
+\subsubsection{Data description}
+The initial data exploration and literature review indicate that this problem can be framed as a binary classification task, where we use multiple attributes to predict one of two outcomes. To effectively use these attributes, it's essential to balance the dataset and normalize all data points prior to applying a prediction model. During the descriptive analysis for this report, a strong correlation of 0.996 was observed between "Exited" and "Complain," as discussed in \hyperref[sec:Complaints]{Question 2}. This correlation can serve as an extremely accurate predictor. However, considering the real-world context, it is assumed that complaints usually precede a customer's exit. Thus, a prediction model based on the "Exited" attribute wouldn't provide much practical value. Instead, we aim to predict future "complainers," enabling the bank to take preventative measures, thus averting unfavorable outcomes for both the business and the customer.
+
+\subsection{Regression}
+\subsubsection{Logistic Regression}
+Logistic regression presents an optimal model for this study, primarily due to the binary classification problem. The lack of multicollinearity(independent variables) among the attributes and the presence of categorical data makes the model ideal for our dataset. Moreover, the abundance of categorical data, represented as boolean values or discrete categories like country names, aligns well with the logistic regression model's assumptions. Unlike linear regression, which assumes a continuous relationship, logistic regression can handle these categorical inputs effectively.
+
+It's also worth noting that logistic regression is robust to outliers, as it models the outcome's probability in a non-linear manner, reducing the impact of extreme values. Although there might be other potential candidates for predictive analysis, such as GaussianNB, these are beyond the scope of this study and the current expertise of the researcher. The logistic regression prediction utilized the following equations:
+
+\textbf{The linear combination of features and weights:}
+\begin{equation*}
+z = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + ... + \beta_n x_n
+\end{equation*}
+\textbf{Logistic function (sigmoids function):}
+\begin{equation*}
+p = \frac{1}{1 + e^{-z}}
+\end{equation*}
+\textbf{Logistic regression:}
+\begin{equation*}
+p = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x_1 + \beta_2 x_2 + ... + \beta_n x_n)}}
+\end{equation*}
+
+\subsection{Data preparation}
+\subsubsection{Balancing}
+The dataset must be balanced to ensure unbiased predictions, meaning that the model doesn't favor attributes appearing more frequently. The distribution of customers who have complained versus those who haven't, as depicted in Figure \ref{fig: histogram complain}, is unbalanced. The number of non-complainers is four times larger than the number of complainers. Therefore, data augmentation or under-sampling is necessary, resulting in the random removal of Hasen't complained to 2037 records on each. Over-sampling was also considered, as the research into literature \hyperref[sec: Introduction]{Introduction} did give insights into libraries such as smote. However, reproducing or multiplying 2037 records to roughly 8000 on customer bank data needed more research into the documentation and methods to maintain data integrity. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{images/histogram_complain.png}
+\caption{Histogram of number customer complaints}
+\label{fig: histogram complain}
+\end{figure}
+
+\subsubsection{Normalizing data}
+Given the dataset's non-uniform nature, with attributes like 'balance' varying from zero to six figures and other attributes being boolean (0 and 1), normalization is required. All relevant values are scaled between 0-1 using a Python library that utilizes percentiles. The "ExtraTreesClassifier" Python function was used to rank the importance of each attribute. This function splits the data into decision trees clustered in a forest, with each tree voting for a class. The class with the most votes is deemed the most important. The results, depicted in Figure \ref{fig: importance}, show that the top six features are 'CreditScore', 'Age', 'Balance', 'NumOfProducts', 'EstimatedSalary', and 'Point Earned'.
+
+\subsubsection{Ranking attribute for Importance}
+The "ExtraTreesClassifier" Python function was used to rank the importance of each attribute(feature). This function splits the data into decision trees clustered in a forest, each tree voting for a class. Essentially ranking each attribute for relational importance with the chosen feature we wish to predict, in this case, "Complain". The results, depicted in Figure \ref{fig: importance}, show that the top six features are 'CreditScore', 'Age', 'Balance', 'NumOfProducts', 'EstimatedSalary', and 'Point Earned'.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{images/feature_importance.png}
+\caption{Importance of each feature(attribute)}
+\label{fig: importance}
+\end{figure}
+
+\subsubsection{Training and test data}
+Splitting the testing and training data allows us to have separate data-set to retain data points to test our model; after all modifications, the data was randomly split was used 80\% for training data and 20\% for testing data(the same random split was used for all iterations).
+
+\subsection{Predictions}
+The results are seen in table \ref{tab:classification_report}:
+
+\begin{table}[H]
+\centering
+\caption{Classification report for the logistic regression model}
+\label{tab:classification_report}
+\begin{tabular}{lrrrr}
+\toprule
+{} &  precision &  recall &  f1-score &  support \\
+\midrule
+Will Not Complain &       0.66 &    0.72 &      0.68 &   400.00 \\
+Will Complain     &       0.70 &    0.64 &      0.67 &   415.00 \\
+accuracy          &       0.68 &    0.68 &      0.68 &     0.68 \\
+macro avg         &       0.68 &    0.68 &      0.68 &   815.00 \\
+weighted avg      &       0.68 &    0.68 &      0.68 &   815.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the case of the bank sector, specificity is the priority, as the False positives will not significantly impact of overall business other than perhaps a slight increase in respective customer's benefits; however, on the loss, a current customer will most likely have higher cost tied to it a reviewed in the \hyperref[sec: Introduction]{Introduction}. It noted the model performed with an accuracy of 0.68; however, the precision is seen in the classification report table \ref{tab:classification_report} of "will complain" 0.70 is the most relevant measure for this prediction, which is further visualized in the confusion matrix figure \ref{fig:Confusion matrix}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{images/confusion_matrix.png}
+\caption{Confustion matrix complaint predictions}
+\label{fig:Confusion matrix}
+\end{figure}
+
+The model that proved useful in prediction delivered the highest number of True positives. The best model within the scope of this project. The model was used to predict complaints in the sample set prediction, and results are tabularized in \hyperref[Appendix:Appendix]{Appendix}.
+
+\subsection{Feature Engineering and Model Tuning}
+
+Feature engineering and model tuning are important aspects of building an optimal machine-learning model. The creation of new features or the transformation of existing ones can significantly impact a model's performance. Similarly, tuning the model's hyperparameters can help achieve the best possible performance. This analysis did do many iterations experimenting with different features; little tuning was done to hyperparameters using defaults for a logistic regression model. Future analyses should explore feature engineering and model tuning for improved performance.
+
+\subsection{Conclusion}
+
+The logistic regression model provided insights into the factors influencing whether a customer complains. The model achieved a precision of 0.70 and an accuracy of 0.68, indicating its reliability in predicting customer complaints. However, further improvements can be made through feature engineering, model tuning, and testing alternative models. The findings from this analysis can guide the bank in identifying customers who are likely to complain and taking preemptive actions to address their concerns. By doing so, the bank can enhance customer satisfaction and reduce the likelihood of losing valuable customers.
