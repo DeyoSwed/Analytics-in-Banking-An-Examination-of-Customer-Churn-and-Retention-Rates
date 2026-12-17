@@ -1,0 +1,45 @@
+\documentclass[sigconf, nonacm]{acmart}
+
+\usepackage{booktabs} % For formal tables
+\usepackage{amssymb,amsmath,array}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{floatrow}
+
+
+
+
+\begin{document}
+\title{Analytics in Banking: An Examination of Customer Churn and Retention Rates}
+\author{Kristofer DeYoung}
+
+\begin{abstract}
+This report analyzes customer churn in the banking sector, using descriptive and predictive analytics to evaluate customer attributes. It covers geographical location, customer data and measures of satisfaction, and uses statistical tests and machine learning to study customer attrition. Key findings include a near-perfect correlation between complaints and customer exits, marked regional differences, and the attributes that distinguish customers who complain.
+\end{abstract}
+
+\maketitle
+
+\input{1. Introduction.tex}
+
+\input{2. Description & preperation}
+
+\input{3. Descriptive Analysis}
+
+\input{4. Predictive Analysis}
+
+\input{5. Discussion}
+
+\input{6. Conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{bibliography} 
+
+
+\appendix
+
+\include{7. Appendix}
+
+%% -------  END Appendices ----------
+
+\end{document}

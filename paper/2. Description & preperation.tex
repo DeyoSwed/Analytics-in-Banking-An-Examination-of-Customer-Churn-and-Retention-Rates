@@ -1,0 +1,88 @@
+\section{Data Description}
+
+This report utilized a dataset comprising 9980 distinct records, each featuring 16 different attributes. These attributes were evaluated in three categories: customer descriptions, current status, and dynamic variables that might predict customer activity. Customer descriptions included identifiers such as CustomerId, Location, Gender, and Age. The current status of the customer was represented through attributes such as Tenure, IsActiveMember, Exited, Complain, and Satisfaction Score. Dynamic variables, potentially predictive of customer activity, included HasCrCard, Card Type, Points Earned, NumOfProducts, Balance, CreditScore, and Estimated Salary. An initial exploration of the dataset was conducted to understand the attributes and reformat respective values for compatibility with various statistical techniques. The data types for each attribute were modified to suit the proposed questions and are presented in Table \ref{tab:type}.
+
+\begin{table}[H]
+\centering
+\caption{Data Types of the Dataset}
+\label{tab:type}
+\begin{tabular}{ll}
+\toprule
+            Column &    Dtype \\
+\midrule
+        CustomerId &    int64 \\
+       CreditScore &    int64 \\
+          Location & category \\
+            Gender &   object \\
+               Age &    int64 \\
+            Tenure &    int64 \\
+           Balance &  float64 \\
+     NumOfProducts &    int64 \\
+     HasCreditCard &     bool \\
+    IsActiveMember &     bool \\
+   EstimatedSalary &  float64 \\
+            Exited &     bool \\
+          Complain &     bool \\
+Satisfaction Score &    int64 \\
+         Card Type & category \\
+      Point Earned &    int64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Converting NumOfProducts to a categorical type was also considered, as it preserves the order of values, which can benefit some ML algorithms.
+
+\subsection{Data Preprocessing and Outlier Detection}
+
+The data preprocessing stage included evaluating all attributes in the dataset for potential outliers using standard deviation Z-scores and the Interquartile Range (IQR). The usual z-score threshold is 3, flagging values more than three standard deviations from the mean (outside the central 99.73\% of normally distributed data). The usual IQR rule flags values more than 1.5 times the IQR below the first or above the third quartile, which for normally distributed data corresponds to about 2.7 standard deviations (outside the central 99.3\%). To make the two methods comparable, the IQR multiplier was raised to 1.7, placing the fences at about 2.97 standard deviations, almost exactly the z-score threshold of 3, and resulting in fewer potential outliers. The underlying reasoning was the initial analysis through boxplots and histograms revealed an unusually clean and normally distributed data set, giving little reason to suspect any significant impact from outliers. Using both methods, only three attributes were flagged using the method previously outlined, specifically CreditScore, Age, and NumOfProducts. Table \ref{tab:combined_outliers} shows the results of outlier detection with the extremes on both ends of the spectrum. 
+
+\begin{table}[H]
+\centering
+\caption{Number of outliers for the specified attributes}
+\label{tab:combined_outliers}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+{} &  Z-score &  IQR &  Min (Z-score) &  Max (Z-score) &  Min (IQR) &  Max (IQR) \\
+\midrule
+CreditScore   &        8 &    6 &          350.0 &          359.0 &      350.0 &      351.0 \\
+Age           &      133 &  281 &           71.0 &           92.0 &       65.0 &       92.0 \\
+NumOfProducts &       59 &   59 &            4.0 &            4.0 &        4.0 &        4.0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection{Credit Score}
+There were eight outliers, all on the lower end of the spectrum; on further inspection, none seemed to qualify as true outliers, and no further action was taken. It is, however, noteworthy that there was a deviation from the normal distribution of 233 customers with a max credit score of 850, leading to the observation that if higher tiers of credit scores existed, there is a high probability that many customers qualify for higher scores.
+
+\subsubsection{Age}
+Had a larger difference between the two chosen methods of detection; further analysis of 281 records of people flagged as outliers shows that they were all over the age of 65, totaling 2.8\% of all customers in the data set. According to the United Nations, people aged 65 and over made up 9\% of the global population in 2019 \cite{nations_ageing_nodate}, so these data points cannot be considered outliers; rather, they provide insight into the bank's target audience.
+
+\subsubsection{NumOfProducts}
+All 59 customers with four products were flagged as outliers. This is clearly not a data error but relevant data to explore; notably, only 0.6\% of customers used all four bank products.
+
+\subsection{Data Conversion}
+
+An alternate dataset was transformed into a numerical format to enhance compatibility with machine learning algorithms. This transformation involved converting categorical and boolean data into integer values, resulting in a purely numerical data frame. Furthermore, ``binning'' or grouping of data such as ages, balance, and Income was considered to provide more clarity when answering specific questions; however, the loss of information was considered to negatively impact the results.  
+
+\subsection{Summary}
+
+In summary, the data set was carefully explored and pre-processed, ensuring its compatibility with the predictive model. Though outliers were identified, these data points were not removed in CreditScore, Age, and NumOfProducts. Their inclusion was deemed potentially valuable for the analysis: the flagged values are plausible rather than errors, and they are few relative to the size of the data set. The decision to refrain from further expanding the outlier threshold was driven by the understanding that these observations could still hold value within the context of this research. Future studies with more domain knowledge could examine these outliers' impact on predicting customer behavior in banking.
+
+% Binning grouping age categories into 0-20?
+%Grouping continuous variables like age into categories (a process known as ``binning'' or ``discretization'') can sometimes be beneficial in a logistic regression model. Here's why:
+
+%Non-linearity: If the effect of age on the outcome is not linear, binning can help capture this non-linearity. For example, the likelihood of a specific medical condition might increase significantly after a certain age.
+
+%Interpretability: Binned age groups might be easier to interpret. Instead of reporting the change in log odds for a one-year increase in age, you could report the change in log odds for being in a different age group.
+
+%However, there are also some potential downsides:
+
+%Loss of information: By binning, you are effectively throwing away information. The difference between a 20-year-old and a 30-year-old is not the same as the difference between a 10-year-old and a 20-year-old, but if you bin them into a single category (e.g., 10-30), these differences are lost.
+
+%Arbitrary boundaries: The choice of bin boundaries can significantly affect your results, and these choices are often arbitrary.
+
+%Assumption of uniformity within bins: By binning, you assume that all individuals within a bin are the same with respect to the outcome. This is often an unrealistic assumption.
+
+%Whether or not binning will improve the performance of your logistic regression model depends on the specific dataset and problem at hand. It's often a good idea to try both approaches (using age as a continuous variable and using binned age groups) and see which one works better in terms of predictive performance and interpretability.
