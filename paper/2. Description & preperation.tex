@@ -30,11 +30,11 @@ Satisfaction Score &    int64 \\
 \end{tabular}
 \end{table}
 
-Converting NumOfProducts to a categorical type was also considered, as it preserves the order of values, which can benefit some ML algorithms.
+Converting NumOfProducts to an ordered categorical type was also considered, as it preserves the order of values, which can benefit some ML algorithms.
 
 \subsection{Data Preprocessing and Outlier Detection}
 
-The data preprocessing stage included evaluating all attributes in the dataset for potential outliers using standard deviation Z-scores and the Interquartile Range (IQR). The usual z-score threshold is 3, flagging values more than three standard deviations from the mean (outside the central 99.73\% of normally distributed data). The usual IQR rule flags values more than 1.5 times the IQR below the first or above the third quartile, which for normally distributed data corresponds to about 2.7 standard deviations (outside the central 99.3\%). To make the two methods comparable, the IQR multiplier was raised to 1.7, placing the fences at about 2.97 standard deviations, almost exactly the z-score threshold of 3, and resulting in fewer potential outliers. The underlying reasoning was the initial analysis through boxplots and histograms revealed an unusually clean and normally distributed data set, giving little reason to suspect any significant impact from outliers. Using both methods, only three attributes were flagged using the method previously outlined, specifically CreditScore, Age, and NumOfProducts. Table \ref{tab:combined_outliers} shows the results of outlier detection with the extremes on both ends of the spectrum. 
+The data preprocessing stage included evaluating all attributes in the dataset for potential outliers using standard deviation Z-scores and the Interquartile Range (IQR). The usual z-score threshold is 3, flagging values more than three standard deviations from the mean (outside the central 99.73\% of normally distributed data). The usual IQR rule flags values more than 1.5 times the IQR below the first or above the third quartile, which for normally distributed data corresponds to about 2.7 standard deviations (outside the central 99.3\%). To make the two methods comparable, the IQR multiplier was raised to 1.7, placing the fences at about 2.97 standard deviations, almost exactly the z-score threshold of 3, and resulting in fewer potential outliers. The underlying reasoning was that the initial analysis through boxplots and histograms revealed an unusually clean and normally distributed data set, giving little reason to suspect any significant impact from outliers. Only three attributes were flagged by either method: CreditScore, Age, and NumOfProducts. Table \ref{tab:combined_outliers} shows the results of outlier detection with the extremes on both ends of the spectrum. 
 
 \begin{table}[H]
 \centering
@@ -54,17 +54,17 @@ NumOfProducts &       59 &   59 &            4.0 &            4.0 &        4.0 &
 \end{table}
 
 \subsubsection{Credit Score}
-There were eight outliers, all on the lower end of the spectrum; on further inspection, none seemed to qualify as true outliers, and no further action was taken. It is, however, noteworthy that there was a deviation from the normal distribution of 233 customers with a max credit score of 850, leading to the observation that if higher tiers of credit scores existed, there is a high probability that many customers qualify for higher scores.
+There were eight outliers, all on the lower end of the spectrum; on further inspection, none seemed to qualify as true outliers, and no further action was taken. It is, however, noteworthy that the otherwise normal distribution has a spike of 233 customers at the maximum score of 850. This suggests that scores are capped: if higher scores existed, many of these customers would likely qualify for them.
 
 \subsubsection{Age}
-Had a larger difference between the two chosen methods of detection; further analysis of 281 records of people flagged as outliers shows that they were all over the age of 65, totaling 2.8\% of all customers in the data set. According to the United Nations, people aged 65 and over made up 9\% of the global population in 2019 \cite{nations_ageing_nodate}, so these data points cannot be considered outliers; rather, they provide insight into the bank's target audience.
+The two methods differed more for age. Further analysis of the 281 records flagged by the IQR method shows that they were all customers aged 65 or over, totaling 2.8\% of all customers in the data set. According to the United Nations, people aged 65 and over made up 9\% of the global population in 2019 \cite{nations_ageing_nodate}, so these data points cannot be considered outliers; rather, they provide insight into the bank's target audience.
 
 \subsubsection{NumOfProducts}
 All 59 customers with four products were flagged as outliers. This is clearly not a data error but relevant data to explore; notably, only 0.6\% of customers used all four bank products.
 
 \subsection{Data Conversion}
 
-An alternate dataset was transformed into a numerical format to enhance compatibility with machine learning algorithms. This transformation involved converting categorical and boolean data into integer values, resulting in a purely numerical data frame. Furthermore, ``binning'' or grouping of data such as ages, balance, and Income was considered to provide more clarity when answering specific questions; however, the loss of information was considered to negatively impact the results.  
+An alternate dataset was transformed into a numerical format to enhance compatibility with machine learning algorithms. This transformation involved converting categorical and boolean data into integer values, resulting in a purely numerical data frame. Furthermore, ``binning'' or grouping of data such as age, balance, and estimated salary was considered to provide more clarity when answering specific questions; however, the loss of information was considered to negatively impact the results.  
 
 \subsection{Summary}
 
